@@ -1,1 +1,1 @@
-RC23 REAL: Hari Closing, Sales/Visit bulanan Admin dan Supervisor. Supervisor memerlukan approval. DEMO tidak diubah. Target harus tersedia. Hari Closing mengurangi hari kerja EC. Staging only.
+RC26 staging: visual dashboard mengacu V2.9.19, berbasis RC24 GitHub. Tidak mengubah backend. Login masih email Auth. KPI manajemen dan kesetaraan penuh menu belum diimplementasikan. Uji sintaks dan ZIP saja. Upload index.html dan visual-reference.css ke staging; demo.html terpisah.
