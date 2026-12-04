@@ -1,1 +1,1 @@
-V2.9.1: replace index.html in GitHub root. Existing storage keys retained. DEMO default; ?workspace=real for local REAL. Not production authentication.
+RC23 REAL: Hari Closing, Sales/Visit bulanan Admin dan Supervisor. Supervisor memerlukan approval. DEMO tidak diubah. Target harus tersedia. Hari Closing mengurangi hari kerja EC. Staging only.
