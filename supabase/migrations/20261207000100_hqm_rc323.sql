@@ -5,6 +5,7 @@ create table hqm_private.email_operations (
   actor uuid not null references public.hqm_personnel(id),
   target uuid not null references public.hqm_personnel(id),
   expected_auth uuid,
+  previous_email text,
   email text not null,
   expires_at timestamptz not null default now()+interval '5 minutes'
 );
@@ -24,7 +25,7 @@ begin
   if lower(current_email)=address then return jsonb_build_object('unchanged',true); end if;
   if exists(select 1 from auth.users where lower(email)=address) then raise exception 'duplicate_email'; end if;
   delete from hqm_private.email_operations where expires_at<=now();
-  insert into hqm_private.email_operations(actor,target,expected_auth,email) values(actor_id,person,target_row.auth_id,address) returning id into operation;
+  insert into hqm_private.email_operations(actor,target,expected_auth,previous_email,email) values(actor_id,person,target_row.auth_id,current_email,address) returning id into operation;
   return jsonb_build_object('id',operation,'auth_id',target_row.auth_id);
 end $$;
 create function public.hqm_cancel_email(operation uuid, caller uuid)
@@ -44,11 +45,11 @@ begin
  delete from hqm_private.email_operations where id=marker::uuid and expires_at>now() returning * into strict op;
  perform 1 from public.hqm_personnel where id=op.actor and role='ADMIN' and active for share;
  if not found or lower(new.email) is distinct from op.email then raise exception 'email_operation_rejected'; end if;
- if (tg_op='INSERT' and op.expected_auth is not null) or (tg_op='UPDATE' and new.id is distinct from op.expected_auth) then raise exception 'auth_link_changed'; end if;
+ if new.id is distinct from coalesce(op.expected_auth,op.id) then raise exception 'auth_link_changed'; end if;
  update public.hqm_personnel set auth_id=new.id where id=op.target and auth_id is not distinct from op.expected_auth;
  if not found then raise exception 'auth_link_changed'; end if;
- insert into public.hqm_audit(person_id,event,details) values(op.actor,case when tg_op='INSERT' then 'auth_email_added' else 'auth_email_changed' end,
- jsonb_build_object('personnel_id',op.target,'auth_id',new.id,'operation_id',op.id,'previous_email',case when tg_op='UPDATE' then old.email end,'new_email',new.email));
+ insert into public.hqm_audit(person_id,event,details) values(op.actor,case when op.expected_auth is null then 'auth_email_added' else 'auth_email_changed' end,
+ jsonb_build_object('personnel_id',op.target,'auth_id',new.id,'operation_id',op.id,'previous_email',op.previous_email,'new_email',new.email));
  return new;
 end $$;
 revoke all on function hqm_private.finish_email() from public,anon,authenticated;

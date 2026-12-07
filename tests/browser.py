@@ -47,11 +47,11 @@ try:
   ctx=b.new_context();install(ctx,admin);p=ctx.new_page();errors=[]
   p.on('pageerror',lambda e:errors.append(str(e)));dialogs=[]
   p.on('dialog',lambda dialog:(dialogs.append(dialog.type),dialog.dismiss()))
-  login(p,admin);menu(p,'Keamanan Akun')
+  p.clock.install();login(p,admin);menu(p,'Keamanan Akun')
   form=p.locator('form').filter(has_text='Email Auth personel');address=form.locator('input')
   address.fill('new@example.invalid');form.get_by_text('Simpan Email Auth').click()
   form.get_by_text('Email Auth tersimpan',exact=False).wait_for()
-  p.reload();form.locator('input').wait_for();assert form.locator('input').input_value()=='new@example.invalid'
+  p.reload();form.get_by_text('Alamat saat ini ditampilkan.').wait_for();assert form.locator('input').input_value()=='new@example.invalid'
   address.fill('duplicate@example.invalid');form.get_by_text('Simpan Email Auth').click();form.get_by_text('Email sudah digunakan akun lain.').wait_for()
   menu(p,'Pengaturan Logo')
   import base64
@@ -62,7 +62,7 @@ try:
   assert q.locator('.headerlogo').is_visible();menu(q,'Keamanan Akun');assert q.get_by_text('Email Auth personel').count()==0
   p.reload();p.locator('#logoRemove').click();p.get_by_text('Logo pusat dihapus.').wait_for()
   q.reload();q.locator('#panel').wait_for();assert not q.locator('.headerlogo').is_visible()
-  menu(p,'Keamanan Akun');p.clock.install()
+  menu(p,'Keamanan Akun')
   p.locator('#editor input').first.click()
   p.clock.fast_forward(29*60000+59000);assert p.locator('#panel').is_visible()
   p.clock.fast_forward(1000);p.locator('#login').wait_for();assert p.evaluate("sessionStorage.getItem('hqm-rc32-session')") is None

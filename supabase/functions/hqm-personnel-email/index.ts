@@ -35,7 +35,7 @@ Deno.serve(async request => {
     if(body.action==='read'||op.unchanged)return reply(200,op);
     const path='/auth/v1/admin/users'+(op.auth_id?'/'+encodeURIComponent(op.auth_id):'');
     const changed=await fetch(url+path,{method:op.auth_id?'PUT':'POST',headers,body:JSON.stringify({
-      email,email_confirm:true,app_metadata:{hqm_email_operation:op.id}
+      ...(op.auth_id ? {} : {id:op.id}),email,email_confirm:true,app_metadata:{hqm_email_operation:op.id}
     })});
     if(!changed.ok){
       const error=await changed.json().catch(()=>({}));
