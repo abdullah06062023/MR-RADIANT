@@ -1,1 +1,1 @@
-RC26 staging: visual dashboard mengacu V2.9.19, berbasis RC24 GitHub. Tidak mengubah backend. Login masih email Auth. KPI manajemen dan kesetaraan penuh menu belum diimplementasikan. Uji sintaks dan ZIP saja. Upload index.html dan visual-reference.css ke staging; demo.html terpisah.
+RC29 staging: Hari EVENT pada kalender REAL. EVENT tidak mengurangi target EC; aturan lainnya tetap. Upload index.html. DEMO tidak diubah.
