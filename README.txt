@@ -1,1 +1,1 @@
-RC32 PREVIEW: session refresh dalam tab yang sama, timeout lokal 30 menit tanpa peringatan, label Effective Call. Pengelolaan email Admin belum tersedia. Belum diuji dengan Supabase REAL; jangan deploy menggantikan RC31. DEMO tidak diubah.
+RC32.2 parsial: perbaikan formulir logo lokal. Email Auth admin dan sinkronisasi logo server belum tersedia. DEMO tidak diubah.
