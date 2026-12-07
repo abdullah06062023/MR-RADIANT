@@ -47,4 +47,10 @@ jobs:
         run: |
           python -m pip install playwright==1.55.0
           python -m playwright install chromium --with-deps
-          CHROMIUM="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" python tests/browser.py
+          CHROMIUM="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          export CHROMIUM
+          python tests/browser.py
+          set -a
+          source "$RUNNER_TEMP/qa.env"
+          set +a
+          python tests/live-browser.py

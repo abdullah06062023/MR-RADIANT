@@ -4,5 +4,5 @@ create table public.hqm_audit (id uuid primary key default gen_random_uuid(),per
 alter table public.hqm_personnel enable row level security;
 alter table public.hqm_audit enable row level security;
 grant select on public.hqm_personnel to authenticated;
-create policy fixture_personnel on public.hqm_personnel for select to authenticated using (auth_id=auth.uid());
+create policy fixture_personnel on public.hqm_personnel for select to authenticated using (auth_id=auth.uid() or auth.jwt()->'app_metadata'->>'fixture_role'='ADMIN');
 grant all on public.hqm_personnel,public.hqm_audit to service_role;
