@@ -1,0 +1,45 @@
+name: RC32.3 isolated staging verification
+on:
+  push:
+    branches: [staging/rc32.3]
+permissions:
+  contents: read
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.79.0
+      - name: Start isolated Supabase
+        run: |
+          set -eu
+          mkdir "$RUNNER_TEMP/hqm-ci"
+          cd "$RUNNER_TEMP/hqm-ci"
+          supabase init
+          mkdir -p supabase/migrations supabase/functions
+          cp "$GITHUB_WORKSPACE/tests/isolated-schema.sql" supabase/migrations/20261207000000_fixture.sql
+          cp "$GITHUB_WORKSPACE"/supabase/migrations/*.sql supabase/migrations/
+          cp -r "$GITHUB_WORKSPACE/supabase/functions/hqm-personnel-email" supabase/functions/
+          supabase start -x studio,imgproxy,logflare,vector,realtime,inbucket
+          supabase functions serve hqm-personnel-email --no-verify-jwt > "$RUNNER_TEMP/edge.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/edge.pid"
+          supabase status -o env > "$RUNNER_TEMP/qa.env"
+          for i in {1..60}; do
+            if curl -sf -X OPTIONS http://127.0.0.1:54321/functions/v1/hqm-personnel-email >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - name: Test Auth, audit and logo with dedicated users
+        run: |
+          set -a
+          source "$RUNNER_TEMP/qa.env"
+          set +a
+          python tests/auth-integration.py
+      - name: Verify browser refresh, menus, branding and idle timeout
+        run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install chromium --with-deps
+          CHROMIUM="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" python tests/browser.py
