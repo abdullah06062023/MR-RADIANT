@@ -1,1 +1,1 @@
-RC29 staging: Hari EVENT pada kalender REAL. EVENT tidak mengurangi target EC; aturan lainnya tetap. Upload index.html. DEMO tidak diubah.
+RC32 PREVIEW: session refresh dalam tab yang sama, timeout lokal 30 menit tanpa peringatan, label Effective Call. Pengelolaan email Admin belum tersedia. Belum diuji dengan Supabase REAL; jangan deploy menggantikan RC31. DEMO tidak diubah.
