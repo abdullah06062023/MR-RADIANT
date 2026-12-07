@@ -37,8 +37,13 @@ jobs:
           set -a
           source "$RUNNER_TEMP/qa.env"
           set +a
-          python tests/auth-integration.py
+          if ! python tests/auth-integration.py; then
+            container=$(docker ps --format '{{.Names}}' | grep '^supabase_db_' | head -1)
+            docker logs --since 2m "$container" 2>&1 | grep -E '(ERROR:|CONTEXT:.*finish_email|violates .*constraint)' | tail -20 || true
+            exit 1
+          fi
       - name: Verify browser refresh, menus, branding and idle timeout
+        if: success() || failure()
         run: |
           python -m pip install playwright==1.55.0
           python -m playwright install chromium --with-deps
