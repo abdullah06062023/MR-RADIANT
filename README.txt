@@ -1,1 +1,1 @@
-RC32.2 parsial: perbaikan formulir logo lokal. Email Auth admin dan sinkronisasi logo server belum tersedia. DEMO tidak diubah.
+RC33.8 staging preview. Dashboard rekap aktual tersedia, bulanan mengungguli harian. Detail aktivitas format label. Penyimpanan bulanan masih membutuhkan target existing dan approval. Backend tidak diubah. Syntax dan 5 assertion lulus; browser dan REAL belum diuji.
