@@ -1,1 +1,1 @@
-RC33.8 staging preview. Dashboard rekap aktual tersedia, bulanan mengungguli harian. Detail aktivitas format label. Penyimpanan bulanan masih membutuhkan target existing dan approval. Backend tidak diubah. Syntax dan 5 assertion lulus; browser dan REAL belum diuji.
+RC33.9 frontend staging: dropdown bulan/tahun dashboard, radar parsial, rata-rata parameter valid, tabel lokal. Backend penyimpanan tidak diubah. Uji browser dan REAL belum dilakukan. KPI lengkap tetap memerlukan seluruh parameter.
